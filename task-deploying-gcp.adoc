@@ -39,6 +39,9 @@ Você deve ter se preparado escolhendo uma configuração e obtendo informaçõe
 +
 link:task-set-up-licensing-google.html["Aprenda como configurar o licenciamento"] .
 
+
+
+[[APIs]]
 * As APIs do Google Cloud devem ser https://cloud.google.com/apis/docs/getting-started#enabling_apis["habilitado em seu projeto"^] :
 +
 ** API do Gerenciador de Implantação em Nuvem V2
@@ -49,6 +52,9 @@ link:task-set-up-licensing-google.html["Aprenda como configurar o licenciamento"
 
 
 
+
+
+IMPORTANT: Se você usar um limite de dados para atender aos requisitos de residência de dados, haverá requisitos adicionais regionais, de API, de configuração e de conta de serviço. Para obter mais informações, consulte link:task-data-boundary-gcp.html["Configurar o Cloud Volumes ONTAP com o Google Cloud Data Boundary"].
 
 
 

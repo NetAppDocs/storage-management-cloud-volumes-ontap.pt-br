@@ -327,6 +327,8 @@ sidebar:
       url: "/task-manage-keystone.html"
     - title: Cloud Volumes ONTAP e Microsoft OneLake
       url: "/task-azure-onelake.html"
+    - title: O Cloud Volumes ONTAP e o Google Cloud Data Boundary
+      url: "/task-data-boundary-gcp.html"
     - title: Saiba mais sobre as opções de automação do Cloud Volumes ONTAP
       url: "/concept-cvo-automation.html"
   - title: Conhecimento e suporte

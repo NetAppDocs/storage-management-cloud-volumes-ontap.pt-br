@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-planning-your-config-gcp.html 
-keywords: license, disk, ebs, storage, size, write speed, volume usage, capacity, limit, configurations, virtual machine, vm, regions, supported disks, disk types, use profile, thin provisioning, deduplication, compression, shared instance, dedicated instance, write speed, high write speed, normal write speed, network information, worksheet, limit, limits, storage limits, volume limit, aggregate limit, maximum volume size, maximum aggregate size, supported machine types, supported virtual machines, supported vms, supported instances 
-summary: Ao implantar o Cloud Volumes ONTAP, você pode escolher um sistema pré-configurado que corresponda aos seus requisitos de carga de trabalho ou pode criar sua própria configuração.  Se você escolher sua própria configuração, deverá entender as opções disponíveis. 
+keywords: license, disk, storage, size, write speed, volume usage, capacity, limit, configurations, virtual machine, vm, regions, supported disks, disk types, use profile, thin provisioning, deduplication, compression, shared instance, dedicated instance, high write speed, normal write speed, network information, worksheet, limits, storage limits, volume limit, aggregate limit, maximum volume size, maximum aggregate size, supported machine types, supported virtual machines, supported vms, supported instances, assured workloads, data boundary 
+summary: Planeje a configuração do Cloud Volumes ONTAP no Google Cloud escolhendo uma licença, região, tipo de máquina, tipo e tamanho do disco, velocidade de gravação e perfil de uso do volume. 
 ---
 = Planeje sua configuração do Cloud Volumes ONTAP no Google Cloud
 :hardbreaks:
@@ -35,6 +35,9 @@ Várias opções de licenciamento estão disponíveis para o Cloud Volumes ONTAP
 O Cloud Volumes ONTAP é compatível com a maioria das regiões do Google Cloud https://www.netapp.com/cloud-volumes-ontap/supported-regions/["Veja a lista completa de regiões suportadas"^].
 
 
+NOTE: Se você estiver usando um limite de dados do Google Cloud, limitações regionais adicionais se aplicam. Para obter mais informações, consulte link:task-data-boundary-gcp.html["Configurar o Cloud Volumes ONTAP com um limite de dados do Google Cloud"].
+
+
 
 [[choose-a-supported-machine-type]]
 == Escolha um tipo de máquina compatível
@@ -48,7 +51,7 @@ link:reference-configs-gcp.html["Configurações suportadas para Cloud Volumes O
 [[understand-storage-limits]]
 == Entenda os limites de armazenamento
 
-O limite de capacidade bruta para um sistema Cloud Volumes ONTAP está vinculado à licença.  Limites adicionais afetam o tamanho dos agregados e volumes.  Você deve estar ciente desses limites ao planejar sua configuração.
+O limite de capacidade bruta para um sistema Cloud Volumes ONTAP está vinculado à licença. Limites adicionais afetam o tamanho dos agregados e volumes. Considere esses limites ao planejar sua configuração.
 
 https://docs.netapp.com/us-en/cloud-volumes-ontap-relnotes/reference-limits-gcp.html["Limites de armazenamento para Cloud Volumes ONTAP no Google Cloud"^]
 
@@ -57,12 +60,12 @@ https://docs.netapp.com/us-en/cloud-volumes-ontap-relnotes/reference-limits-gcp.
 [[size-your-system-in-google-cloud]]
 == Dimensione seu sistema no Google Cloud
 
-Dimensionar seu sistema Cloud Volumes ONTAP pode ajudar você a atender aos requisitos de desempenho e capacidade.  Você deve estar ciente de alguns pontos-chave ao escolher um tipo de máquina, tipo de disco e tamanho de disco:
+Dimensionar seu sistema Cloud Volumes ONTAP pode ajudar você a atender aos requisitos de desempenho e capacidade. Ao escolher o tipo de máquina, o tipo de disco e o tamanho do disco, tenha em mente alguns pontos principais:
 
-Tipo de máquina:: Analise as especificações link:reference-configs-gcp.html["tipos de máquinas suportados"]e, em seguida, revise os detalhes do Google sobre cada tipo de máquina compatível. Verifique se os requisitos da sua carga de trabalho correspondem ao número de vCPUs e à memória disponíveis para cada tipo de máquina. Observe que cada núcleo de CPU aumenta o desempenho da rede.
+Tipo de máquina:: Analise as link:reference-configs-gcp.html["tipos de máquinas suportados"] e, em seguida, revise os detalhes do Google sobre cada tipo de máquina compatível. Verifique se os requisitos da sua carga de trabalho correspondem ao número de vCPUs e à memória disponíveis para cada tipo de máquina. Observe que cada núcleo de CPU aumenta o desempenho da rede.
 +
 --
-Consulte https://cloud.google.com/compute/docs/machine-types["Documentação do Google: guia de recursos e comparação de famílias de máquinas"^] para obter mais detalhes
+Consulte  https://cloud.google.com/compute/docs/machine-types["Documentação do Google: guia de recursos e comparação de famílias de máquinas"^] para mais detalhes.
 
 --
 Tipos de disco:: Ao criar volumes para o Cloud Volumes ONTAP, você precisa escolher o armazenamento em nuvem subjacente que o Cloud Volumes ONTAP usa para um disco.  O tipo de disco pode ser qualquer um dos seguintes:
@@ -77,7 +80,7 @@ Para mais detalhes, consulte o https://cloud.google.com/compute/docs/disks/#pdsp
 
 
 --
-Tamanho do disco:: Você precisa escolher um tamanho de disco inicial ao implantar um sistema Cloud Volumes ONTAP .  Depois disso, você pode deixar que o NetApp Console gerencie a capacidade de um sistema para você, mas se quiser criar agregados sozinho, esteja ciente do seguinte:
+Tamanho do disco:: Ao implantar um sistema Cloud Volumes ONTAP, você precisa escolher um tamanho inicial de disco. Depois disso, você pode deixar o NetApp Console gerenciar a capacidade de um sistema para você, mas, se quiser criar agregados por conta própria, esteja ciente do seguinte:
 +
 --
 * Todos os discos em um agregado devem ter o mesmo tamanho.
@@ -101,12 +104,12 @@ Consulte o seguinte para mais detalhes:
 [[view-default-system-disks]]
 == Exibir discos de sistema padrão
 
-Além do armazenamento para dados do usuário, o Console também adquire armazenamento em nuvem para dados do sistema Cloud Volumes ONTAP (dados de inicialização, dados raiz, dados principais e NVRAM).  Para fins de planejamento, pode ser útil revisar esses detalhes antes de implantar o Cloud Volumes ONTAP.
+Além do armazenamento para dados de usuário, o Console também adquire storage de nuvem para os dados do sistema do Cloud Volumes ONTAP (dados de inicialização, dados raiz, dados principais e NVRAM). Para ajudar no seu planejamento, revise esses detalhes antes de implantar o Cloud Volumes ONTAP.
 
 * link:reference-configs-gcp.html#google-cloud-single-node["Visualize os discos padrão para dados do sistema Cloud Volumes ONTAP no Google Cloud"].
 * https://docs.cloud.google.com/docs/quotas/overview["Documentação do Google Cloud: Visão geral das quotas de nuvem"^]
 +
-O Google Cloud Compute Engine impõe cotas no uso de recursos, portanto, você deve garantir que não atingiu seu limite antes de implantar o Cloud Volumes ONTAP.
+O Google Cloud Compute Engine impõe cotas de uso de recursos, portanto você deve garantir que não atingiu seu limite antes de implantar o Cloud Volumes ONTAP.
 
 
 
@@ -206,7 +209,7 @@ Ao implantar Cloud Volumes ONTAP no Google Cloud, você precisa especificar deta
 [[choose-a-write-speed]]
 == Escolha uma velocidade de gravação
 
-O Console permite que você escolha uma configuração de velocidade de gravação para o Cloud Volumes ONTAP, exceto para pares de alta disponibilidade (HA) no Google Cloud.  Antes de escolher uma velocidade de gravação, você deve entender as diferenças entre as configurações normal e alta, bem como os riscos e recomendações ao usar alta velocidade de gravação. link:concept-write-speed.html["Saiba mais sobre velocidade de gravação"] .
+O Console permite que você escolha uma configuração de velocidade de gravação para o Cloud Volumes ONTAP, exceto para pares de alta disponibilidade (HA) no Google Cloud. Antes de escolher uma velocidade de gravação, entenda as diferenças entre as configurações normal e alta, bem como os riscos e recomendações para alta velocidade de gravação. link:concept-write-speed.html["Saiba mais sobre velocidade de gravação"].
 
 
 
