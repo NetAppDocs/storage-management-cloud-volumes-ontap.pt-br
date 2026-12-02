@@ -100,7 +100,7 @@ Os limites não incluem o disco raiz, o disco principal e a VNVRAM.
 * Você pode visualizar a capacidade máxima do sistema ao usar apenas discos e ao usar discos e a organização em camadas de dados frios para storage de objetos.
 * Sistemas de nó único e par de HA que utilizam discos gerenciados têm um máximo de 32 TiB por disco. O número de discos suportados varia de acordo com o tamanho da máquina virtual.
 * Sistemas de HA que utilizam blobs de páginas têm um máximo de 8 TiB por blob de página. O número de discos suportados varia de acordo com o tamanho da máquina virtual.
-* O limite baseado em disco de 896 TiB listado para sistemas de nó único com determinados tamanhos de VM é o limite _testado_.
+* O limite baseado em disco de 896 TiB listado para sistemas de nó único e sistemas HA para tamanhos específicos de VM é o limite _testado_.
 
 
 
@@ -119,7 +119,7 @@ NOTE: Para obter informações sobre os limites máximos de capacidade do sistem
 
 [cols="14,20,31"]
 |===
-| Tamanho da VM | Número máximo de discos de dados por nó | Capacidade máxima do sistema apenas com discos 
+| Tamanho da VM | Número máximo de discos de dados suportados por nó | Capacidade máxima do sistema utilizando apenas discos 
 
 
 | DS4_v2 | 29 | 896 TiB 
@@ -167,6 +167,21 @@ NOTE: Para obter informações sobre os limites máximos de capacidade do sistem
 | E80ids_v4 | 61 | 896 TiB 
 
 
+| E8bds_v5 | 13 | 416 TiB 
+
+
+| E16bds_v5 | 28 | 896 TiB 
+
+
+| E32bds_v5 | 28 | 896 TiB 
+
+
+| E48bds_v5 | 28 | 896 TiB 
+
+
+| E64bds_v5 | 28 | 896 TiB 
+
+
 | E4ds_v5 | 5 | 160 TiB 
 
 
@@ -185,7 +200,179 @@ NOTE: Para obter informações sobre os limites máximos de capacidade do sistem
 | E64ds_v5 | 29 | 896 TiB 
 
 
+| E104ids_v5 | 61 | 896 TiB 
+
+
+| E4ds_v6 | 9 | 288 TiB 
+
+
+| E20ds_v6 | 45 | 896 TiB 
+
+
+| E32ds_v6 | 61 | 896 TiB 
+
+
+| E48ds_v6 | 61 | 896 TiB 
+
+
+| E64ds_v6 | 61 | 896 TiB 
+
+
 | L8s_v3 | 12 | 384 TiB 
+
+
+| L16s_v3 | 28 | 896 TiB 
+
+
+| L32s_v3 | 28 | 896 TiB 
+
+
+| L48s_v3 | 28 | 896 TiB 
+
+
+| L64s_v3 | 28 | 896 TiB 
+|===
+
+
+==== Pares de HA em uma única zona de disponibilidade com discos gerenciados compartilhados
+
+[cols="14,20,31"]
+|===
+| Tamanho da VM | Número máximo de discos de dados suportados para um par de HA | Capacidade máxima do sistema apenas com discos 
+
+
+| E8ds_v4 | 12 | 384 TiB 
+
+
+| E32ds_v4 | 28 | 896 TiB 
+
+
+| E48ds_v4 | 28 | 896 TiB 
+
+
+| E80ids_v4 | 28 | 896 TiB 
+
+
+| E8bds_v5 | 12 | 384 TiB 
+
+
+| E16bds_v5 | 28 | 896 TiB 
+
+
+| E32bds_v5 | 28 | 896 TiB 
+
+
+| E48bds_v5 | 28 | 896 TiB 
+
+
+| E64bds_v5 | 28 | 896 TiB 
+
+
+| E8ds_v5 | 12 | 384 TiB 
+
+
+| E20ds_v5 | 28 | 896 TiB 
+
+
+| E32ds_v5 | 28 | 896 TiB 
+
+
+| E48ds_v5 | 28 | 896 TiB 
+
+
+| E64ds_v5 | 28 | 896 TiB 
+
+
+| E104ids_v5 | 61 | 896 TiB 
+
+
+| E20ds_v6 | 45 | 896 TiB 
+
+
+| E32ds_v6 | 61 | 896 TiB 
+
+
+| E48ds_v6 | 61 | 896 TiB 
+
+
+| E64ds_v6 | 61 | 896 TiB 
+
+
+| L16s_v3 | 28 | 896 TiB 
+
+
+| L32s_v3 | 28 | 896 TiB 
+
+
+| L48s_v3 | 28 | 896 TiB 
+
+
+| L64s_v3 | 28 | 896 TiB 
+|===
+
+
+==== Pares de HA em múltiplas zonas de disponibilidade com discos gerenciados compartilhados
+
+[cols="14,20,31"]
+|===
+| Tamanho da VM | Número máximo de discos de dados suportados para um par de HA | Capacidade máxima do sistema apenas com discos 
+
+
+| E8bds_v5 | 12 | 384 TiB 
+
+
+| E16bds_v5 | 28 | 896 TiB 
+
+
+| E32bds_v5 | 28 | 896 TiB 
+
+
+| E48bds_v5 | 28 | 896 TiB 
+
+
+| E64bds_v5 | 28 | 896 TiB 
+
+
+| E8ds_v4 | 12 | 384 TiB 
+
+
+| E32ds_v4 | 28 | 896 TiB 
+
+
+| E48ds_v4 | 28 | 896 TiB 
+
+
+| E80ids_v4 | 28 | 896 TiB 
+
+
+| E8ds_v5 | 12 | 384 TiB 
+
+
+| E20ds_v5 | 28 | 896 TiB 
+
+
+| E32ds_v5 | 28 | 896 TiB 
+
+
+| E48ds_v5 | 28 | 896 TiB 
+
+
+| E64ds_v5 | 28 | 896 TiB 
+
+
+| E104ids_v5 | 61 | 896 TiB 
+
+
+| E20ds_v6 | 45 | 896 TiB 
+
+
+| E32ds_v6 | 61 | 896 TiB 
+
+
+| E48ds_v6 | 61 | 896 TiB 
+
+
+| E64ds_v6 | 61 | 896 TiB 
 
 
 | L16s_v3 | 28 | 896 TiB 
@@ -205,7 +392,7 @@ NOTE: Para obter informações sobre os limites máximos de capacidade do sistem
 
 [cols="14,20,31"]
 |===
-| Tamanho da VM | Número máximo de discos de dados para um par de HA | Capacidade máxima do sistema apenas com discos 
+| Tamanho da VM | Número máximo de discos de dados suportados para um par de HA | Capacidade máxima do sistema apenas com discos 
 
 
 | DS4_v2 | 29 | 232 TiB 
@@ -239,100 +426,21 @@ NOTE: Para obter informações sobre os limites máximos de capacidade do sistem
 
 
 | E80ids_v4 | 61 | 488 TiB 
-|===
 
 
-==== Pares de HA em uma única zona de disponibilidade com discos gerenciados compartilhados
-
-[cols="14,20,31"]
-|===
-| Tamanho da VM | Número máximo de discos de dados para um par de HA | Capacidade máxima do sistema apenas com discos 
+| E8ds_v5 | 13 | 104 TiB 
 
 
-| E8ds_v4 | 12 | 384 TiB 
+| E20ds_v5 | 29 | 232 TiB 
 
 
-| E32ds_v4 | 28 | 896 TiB 
+| E32ds_v5 | 29 | 232 TiB 
 
 
-| E48ds_v4 | 28 | 896 TiB 
+| E48ds_v5 | 29 | 232 TiB 
 
 
-| E80ids_v4 | 28 | 896 TiB 
-
-
-| E8ds_v5 | 12 | 384 TiB 
-
-
-| E20ds_v5 | 28 | 896 TiB 
-
-
-| E32ds_v5 | 28 | 896 TiB 
-
-
-| E48ds_v5 | 28 | 896 TiB 
-
-
-| E64ds_v5 | 28 | 896 TiB 
-
-
-| L16s_v3 | 28 | 896 TiB 
-
-
-| L32s_v3 | 28 | 896 TiB 
-
-
-| L48s_v3 | 28 | 896 TiB 
-
-
-| L64s_v3 | 28 | 896 TiB 
-|===
-
-
-==== Pares de HA em múltiplas zonas de disponibilidade com discos gerenciados compartilhados
-
-[cols="14,20,31"]
-|===
-| Tamanho da VM | Número máximo de discos de dados para um par de HA | Capacidade máxima do sistema apenas com discos 
-
-
-| E8ds_v4 | 12 | 384 TiB 
-
-
-| E32ds_v4 | 28 | 896 TiB 
-
-
-| E48ds_v4 | 28 | 896 TiB 
-
-
-| E80ids_v4 | 28 | 896 TiB 
-
-
-| E8ds_v5 | 12 | 384 TiB 
-
-
-| E20ds_v5 | 28 | 896 TiB 
-
-
-| E32ds_v5 | 28 | 896 TiB 
-
-
-| E48ds_v5 | 28 | 896 TiB 
-
-
-| E64ds_v5 | 28 | 896 TiB 
-
-
-| L16s_v3 | 28 | 896 TiB 
-
-
-| L32s_v3 | 28 | 896 TiB 
-
-
-| L48s_v3 | 28 | 896 TiB 
-
-
-| L64s_v3 | 28 | 896 TiB 
+| E64ds_v5 | 29 | 232 TiB 
 |===
 
 
@@ -354,7 +462,7 @@ Nó único possui duas opções de licenciamento baseadas em nó: PAYGO Premium 
 ====
 [cols="14,20,31,33"]
 |===
-| Tamanho da VM | Número máximo de discos de dados por nó | Capacidade máxima do sistema apenas com discos | Capacidade máxima do sistema com discos e tierização de dados 
+| Tamanho da VM | Número máximo de discos de dados suportados por nó | Capacidade máxima do sistema apenas com discos | Capacidade máxima do sistema com discos e armazenamento em camadas de dados 
 
 
 | DS5_v2 | 61 | 368 TiB | 368 TiB 
@@ -401,7 +509,7 @@ Nó único possui duas opções de licenciamento baseadas em nó: PAYGO Premium 
 ====
 [cols="10,18,18,18,18,18"]
 |===
-| Tamanho da VM | Número máximo de discos de dados por nó 2+| Capacidade máxima do sistema com uma licença 2+| Capacidade máxima do sistema com múltiplas licenças 
+| Tamanho da VM | Número máximo de discos de dados suportados por nó 2+| Capacidade máxima do sistema com uma única licença 2+| Capacidade máxima do sistema com múltiplas licenças 
 
 
 2+|  | *Apenas discos* | *Discos + tiering de dados* | *Apenas discos* | *Discos + tiering de dados* 
@@ -484,7 +592,7 @@ Os pares de HA possuem dois tipos de configuração: blob de páginas e múltipl
 ====
 [cols="14,20,31,33"]
 |===
-| Tamanho da VM | Número máximo de discos de dados para um par de HA | Capacidade máxima do sistema apenas com discos | Capacidade máxima do sistema com discos e tierização de dados 
+| Tamanho da VM | Número máximo de discos de dados suportados para um par de HA | Capacidade máxima do sistema apenas com discos | Capacidade máxima do sistema com discos e armazenamento em camadas de dados 
 
 
 | DS5_v2 | 61 | 368 TiB | 368 TiB 
@@ -516,7 +624,7 @@ Os pares de HA possuem dois tipos de configuração: blob de páginas e múltipl
 ====
 [cols="14,20,31,33"]
 |===
-| Tamanho da VM | Número máximo de discos de dados para um par de HA | Capacidade máxima do sistema apenas com discos | Capacidade máxima do sistema com discos e tierização de dados 
+| Tamanho da VM | Número máximo de discos de dados suportados para um par de HA | Capacidade máxima do sistema apenas com discos | Capacidade máxima do sistema com discos e armazenamento em camadas de dados 
 
 
 | E32ds_v4 | 28 | 368 TiB | 368 TiB 
@@ -545,7 +653,7 @@ Os pares de HA possuem dois tipos de configuração: blob de páginas e múltipl
 ====
 [cols="10,18,18,18,18,18"]
 |===
-| Tamanho da VM | Número máximo de discos de dados para um par de HA 2+| Capacidade máxima do sistema com uma licença 2+| Capacidade máxima do sistema com múltiplas licenças 
+| Tamanho da VM | Número máximo de discos de dados suportados para um par de HA 2+| Capacidade máxima do sistema com uma única licença 2+| Capacidade máxima do sistema com múltiplas licenças 
 
 
 2+|  | *Apenas discos* | *Discos + tiering de dados* | *Apenas discos* | *Discos + tiering de dados* 
@@ -589,7 +697,7 @@ Os pares de HA possuem dois tipos de configuração: blob de páginas e múltipl
 ====
 [cols="10,18,18,18,18,18"]
 |===
-| Tamanho da VM | Número máximo de discos de dados para um par de HA 2+| Capacidade máxima do sistema com uma licença 2+| Capacidade máxima do sistema com múltiplas licenças 
+| Tamanho da VM | Número máximo de discos de dados suportados para um par de HA 2+| Capacidade máxima do sistema com uma única licença 2+| Capacidade máxima do sistema com múltiplas licenças 
 
 
 2+|  | *Apenas discos* | *Discos + tiering de dados* | *Apenas discos* | *Discos + tiering de dados* 

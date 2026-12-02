@@ -133,7 +133,7 @@ NOTE: Para obter os limites máximos de capacidade do sistema e de capacidade de
 |===
 
 
-| Instância | Número máximo de discos por nó | Capacidade máxima do sistema apenas com discos 
+| Instância | Número máximo de discos suportados por nó | Capacidade máxima do sistema apenas com discos 
 
 
 | instâncias c5, m5 e r5 | 21 | 336 TiB 
@@ -156,7 +156,7 @@ NOTE: Para obter os limites máximos de capacidade do sistema e de capacidade de
 |===
 
 
-| Instância | Número máximo de discos por nó | Capacidade máxima do sistema apenas com discos 
+| Instância | Número máximo de discos suportados por nó | Capacidade máxima do sistema apenas com discos 
 
 
 | instâncias c5, m5 e r5 | 18 | 288 TiB 
@@ -188,7 +188,7 @@ As regiões AWS Secret Cloud e Top Secret Cloud suportam compras de múltiplas l
 
 [cols="18,18,32,32"]
 |===
-| Instância | Número máximo de discos por nó | Capacidade máxima do sistema apenas com discos | Capacidade máxima do sistema com discos e tierização de dados 
+| Instância | Número máximo de discos suportados por nó | Capacidade máxima do sistema apenas com discos | Capacidade máxima do sistema com discos e armazenamento em camadas de dados 
 
 
 | instâncias c5, m5 e r5 | 21 ^1^ | 336 TiB | 368 TiB 
@@ -210,7 +210,7 @@ As regiões AWS Secret Cloud e Top Secret Cloud suportam compras de múltiplas l
 
 [cols="18,18,16,16,16,16"]
 |===
-| Instância | Número máximo de discos por nó 2+| Capacidade máxima do sistema com uma licença 2+| Capacidade máxima do sistema com múltiplas licenças 
+| Instância | Número máximo de discos suportados por nó 2+| Capacidade máxima do sistema com uma única licença 2+| Capacidade máxima do sistema com múltiplas licenças 
 
 
 2+|  | *Apenas discos* | *Discos + tiering de dados* | *Apenas discos* | *Discos + tiering de dados* 
@@ -235,7 +235,7 @@ As regiões AWS Secret Cloud e Top Secret Cloud suportam compras de múltiplas l
 
 [cols="18,18,32,32"]
 |===
-| Instância | Número máximo de discos por nó | Capacidade máxima do sistema apenas com discos | Capacidade máxima do sistema com discos e tierização de dados 
+| Instância | Número máximo de discos suportados por nó | Capacidade máxima do sistema apenas com discos | Capacidade máxima do sistema com discos e armazenamento em camadas de dados 
 
 
 | instâncias c5, m5 e r5 | 18 ^1^ | 288 TiB | 368 TiB 
@@ -257,7 +257,7 @@ As regiões AWS Secret Cloud e Top Secret Cloud suportam compras de múltiplas l
 
 [cols="18,18,16,16,16,16"]
 |===
-| Instância | Número máximo de discos por nó 2+| Capacidade máxima do sistema com uma licença 2+| Capacidade máxima do sistema com múltiplas licenças 
+| Instância | Número máximo de discos suportados por nó 2+| Capacidade máxima do sistema com uma única licença 2+| Capacidade máxima do sistema com múltiplas licenças 
 
 
 2+|  | *Apenas discos* | *Discos + tiering de dados* | *Apenas discos* | *Discos + tiering de dados* 
@@ -332,7 +332,7 @@ As instâncias listadas abaixo são para as famílias de instâncias c5, m5 e r5
 
 [cols="6*"]
 |===
-| Configuração | Tipo de instância | Número máximo de IPs privados por interface | IPs restantes após a implantação ^1^ | Máximo de VMs de armazenamento sem uma LIF de gerenciamento ^2,3^ | Máximo de VMs de armazenamento com um LIF de gerenciamento ^2,3^ 
+| Configuração | Tipo de instância | Número máximo de IPs privados por interface | Número de IPs restantes após a implantação ^1^ | Número máximo de VMs de armazenamento sem um LIF de gerenciamento ^2,3^ | Número máximo de VMs de armazenamento com uma LIF de gerenciamento ^2,3^ 
 
 
 .9+| *Nó único* | *.xlarge | 15 | 9 | 10 | 5 
